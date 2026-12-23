@@ -64,7 +64,7 @@ const [loading, setLoading] = useState(false);
   phone: data.phone,
   email: data.email.toLowerCase(),
   password: hashedPassword, 
-  appointments: [],
+  
   images: data.images?.map((img) => img.url).filter(Boolean) || [],
   rules: data.rules?.map((r) => r.text).filter(Boolean) || [],
   services: data.services?.filter((s) => s.name && s.price) || [],
@@ -76,12 +76,12 @@ const [loading, setLoading] = useState(false);
 };
 
       if (businessSnap.exists()) {
-        await updateDoc(businessRef, businessData);
-        toast.success("Business updated successfully!");
-      } else {
-        await setDoc(businessRef, businessData);
-        toast.success("Business added successfully!");
-      }
+  await updateDoc(businessRef, businessData); // leaves existing appointments alone
+  toast.success("Business updated successfully!");
+} else {
+  await setDoc(businessRef, { ...businessData, appointments: [] }); // new business starts with none
+  toast.success("Business added successfully!");
+}
 
       reset();
     } catch (error) {
